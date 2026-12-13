@@ -1,0 +1,18 @@
+Initial plan: 75 actions, predicted makespan 106.8 s
+World events:
+  t=   8.4  deplete   p3
+  t=  24.7  restock   p3
+  t=  42.3  breakdown cnc1
+  t=  61.4  breakdown oven1
+  t=  65.1  repair    cnc1
+  t=  75.4  repair    oven1
+  t=  30.2  slowdown  cnc2 x1.69
+
+[no-replan] success=True makespan=138.3 (nominal 106.8)
+
+[threshold-5] success=True makespan=121.3 (nominal 106.8)
+  t=  34.3 threshold  adopted=True  latency=  1425 ms  predicted 112.3 -> 101.7  plan distance 22
+  t=  42.3 threshold  adopted=False latency=  3378 ms  predicted 115.4 -> 115.4  plan distance 0
+  t= 117.4 threshold  adopted=False latency=     6 ms  predicted 121.4 -> 121.4  plan distance 0
+
+Gantt chart -> results/gantt_demo.png
