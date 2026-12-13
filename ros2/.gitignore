@@ -1,0 +1,7 @@
+build/
+install/
+log/
+runs/
+.cache/
+.pixi/envs/
+results/logs/

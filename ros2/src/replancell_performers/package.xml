@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>replancell_performers</name>
+  <version>0.1.0</version>
+  <description>PlanSys2 action performers for the ReplanCell manufacturing cell. Each performer is a thin proxy: the physical execution lives in the cell simulator.</description>
+  <maintainer email="dev@example.com">ReplanCell</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>rclcpp_lifecycle</depend>
+  <depend>std_msgs</depend>
+  <depend>plansys2_executor</depend>
+  <depend>plansys2_msgs</depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

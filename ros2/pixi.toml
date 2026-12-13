@@ -1,0 +1,31 @@
+[workspace]
+name = "replancell-ros2"
+channels = ["robostack-humble", "conda-forge"]
+platforms = [{ name = "osx-arm64-14", subdir = "osx-arm64", macos = "14.0" }, "linux-64", "linux-aarch64"]
+
+[dependencies]
+# PlanSys2 4.0: plans replaced while they run, timed initial literals in the knowledge base.
+python = "3.14.*"
+ros-humble-ros-base = "*"
+ros-humble-plansys2-bringup = "4.0.*"
+ros-humble-plansys2-executor = "4.0.*"
+ros-humble-plansys2-planner = "4.0.*"
+ros-humble-plansys2-problem-expert = "4.0.*"
+ros-humble-plansys2-domain-expert = "4.0.*"
+ros-humble-plansys2-msgs = "4.0.*"
+ros-humble-plansys2-pddl-parser = "4.0.*"
+colcon-common-extensions = "*"
+compilers = "*"
+cmake = "*"
+ninja = "*"
+pkg-config = "*"
+make = "*"
+numpy = "*"
+matplotlib = "*"
+pytest = "*"
+
+[activation.env]
+# The ReplanCell core (planner, simulator, controller) lives one level up.
+PYTHONPATH = "$PIXI_PROJECT_ROOT/..:$PYTHONPATH"
+REPLANCELL_CACHE = "$PIXI_PROJECT_ROOT/.cache"
+ROS_LOCALHOST_ONLY = "1"

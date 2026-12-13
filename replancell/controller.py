@@ -227,7 +227,8 @@ class Controller:
             return None
         raise ValueError(s.mode)
 
-    def replan(self, eng: Engine, reason: str, cur_ok: bool, cur_ms: float) -> ReplanRecord:
+    def replan(self, eng: Engine, reason: str, cur_ok: bool, cur_ms: float,
+               portfolio=PORTFOLIO) -> ReplanRecord:
         problem = self.snapshot_problem(eng)
         if self.dump_dir:
             import os
@@ -237,7 +238,8 @@ class Controller:
                 fh.write(write_problem(problem))
         out = plan_problem(self.domain, problem, self.base,
                            lambda steps: self.predict(eng, [
-                               PlanStep(eng.now + s.start, s.action, s.duration) for s in steps]))
+                               PlanStep(eng.now + s.start, s.action, s.duration) for s in steps]),
+                           portfolio=portfolio)
         old = Counter(s.action.key for s in eng.pending)
         new_steps = [PlanStep(eng.now + s.start, s.action, s.duration) for s in (out.steps or [])]
         new = Counter(s.action.key for s in new_steps)

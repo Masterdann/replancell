@@ -7,10 +7,13 @@ trigger policy decides it is worth it. A batch-experiment harness then measures
 the trade-off between schedule quality and replanning effort, using paired
 statistics over shared disturbance scenarios.
 
-This repository is the common core. Two planned extensions build on it:
+The repository has a common core (this page) and modules built on it:
 
-* **Module A, ROS 2 + PlanSys2:** the same domain, monitor and replanner as ROS 2 nodes.
-* **Module B, PDDLStream:** the oven becomes a continuous process. Its
+* **[Module A, ROS 2 + PlanSys2](ros2/README.md):** the same domain, disturbances
+  and replanning controller, executed by PlanSys2 through behaviour trees and C++
+  action performers. Plans are replaced while they run, and repairs are announced
+  to PlanSys2 as timed facts.
+* **Module B, PDDLStream (planned):** the oven becomes a continuous process. Its
   temperature and duration are sampled by streams and certified by a thermal model.
 
 ![Gantt chart of one disturbed episode](results/gantt_demo.png)
@@ -38,8 +41,8 @@ Each part goes `raw → machined → treated → stored`. A 4-part instance need
 70 durative actions. The domain ([pddl/domain.pddl](pddl/domain.pddl)) uses
 PDDL 2.1 durative actions with `at start` / `over all` / `at end` conditions and
 numeric functions for durations. Replanning problems also use PDDL 2.2 timed
-initial literals. The files are standard PDDL, so the same domain can be loaded
-in PlanSys2 (Module A).
+initial literals. The files are standard PDDL: PlanSys2 loads the same domain unchanged in
+Module A.
 
 ## Architecture
 
@@ -75,10 +78,12 @@ other successors as a completeness fallback. A small portfolio of time weights
 runs with *expansion* limits, not time limits, so results are reproducible. The
 plans are then shortened by **action elimination** (Nakhost & Müller).
 
-Why a custom planner: OPTIC/POPF/TAMER have no native build for Apple Silicon.
-A self-contained planner also makes the replanning loop easy to instrument
-(node counts, latency). The domain stays plain PDDL, so OPTIC through PlanSys2
-can replace it in Module A.
+Why a custom planner: OPTIC and TAMER have no native build for Apple Silicon,
+and the RoboStack build of POPF crashes there on any domain. A self-contained
+planner also makes the replanning loop easy to instrument (node counts,
+latency). The domain stays plain PDDL. In Module A, the planner bundled with
+PlanSys2 (Kairos) solves it in 0.1 s, but its plans are about twice as long
+(203 s vs 107 s for 4 parts).
 
 ### Executor ([replancell/engine.py](replancell/engine.py))
 A pending step starts as soon as its conditions hold, as long as it does not
@@ -209,19 +214,19 @@ replancell/viz.py          Gantt charts
 scripts/                   demo, batch experiments, statistical analysis
 tests/                     unit and integration tests
 results/                   CSVs, summary.md, figures
+ros2/                      Module A: ROS 2 + PlanSys2 workspace (see ros2/README.md)
 ```
 
 ## Limitations and next steps
 * The planner is satisficing, not makespan-optimal. Some of the replanning gain
   can come from the replanner finding a better schedule than the initial plan,
   not only from reacting to disturbances (a few episodes finish *below* the
-  nominal makespan). A makespan-optimal planner, such as OPTIC in Module A, would
-  separate the two effects.
+  nominal makespan). A makespan-optimal planner would separate the two effects.
 * Latencies were measured while 8 episodes ran in parallel, so they are pessimistic.
 * Timing uses the controller's predictions. Planning latency is measured but not
   charged to simulated time, since the cell keeps running while the planner thinks.
-* **Module A:** port the monitor and replanner to ROS 2 nodes on PlanSys2 (OPTIC), with the
-  simulator as action performers.
+* **Module A** is done ([ros2/README.md](ros2/README.md)). It also measures what this
+  model leaves out: dispatch delays, and plans that go stale while the planner thinks.
 * **Module B:** move to PDDLStream. A `sample-heat-profile` stream and a
   `certify-heat` test on a first-order thermal model. On oven drift, invalidate
   only the affected certificates, and compare lazy vs eager stream evaluation.

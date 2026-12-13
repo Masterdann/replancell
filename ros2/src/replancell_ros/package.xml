@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>replancell_ros</name>
+  <version>0.1.0</version>
+  <description>ReplanCell on ROS 2 + PlanSys2: cell simulator and replanning supervisor.</description>
+  <maintainer email="dev@example.com">ReplanCell</maintainer>
+  <license>MIT</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>plansys2_msgs</exec_depend>
+  <exec_depend>plansys2_bringup</exec_depend>
+  <exec_depend>replancell_performers</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

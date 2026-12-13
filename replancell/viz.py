@@ -81,10 +81,13 @@ def gantt(results: List[EpisodeResult], titles: List[str], path: str) -> None:
             if rec.action.schema in ("cnc-process", "oven-treat") and rec.end - rec.start > 4:
                 ax.text((rec.start + rec.end) / 2, row, p, ha="center", va="center",
                         fontsize=7.5, color="white" if rec.status == "done" else TEXT)
+        last_label = -1e9
         for rp in res.replans:
             if rp.adopted:
                 ax.axvline(rp.time, color=TEXT, linewidth=1.0, linestyle=(0, (3, 2)))
-                ax.text(rp.time, len(rows) - 0.4, " replan", fontsize=7.5, color=TEXT)
+                if rp.time - last_label > 0.04 * tmax:      # avoid overlapping labels
+                    ax.text(rp.time, len(rows) - 0.4, " replan", fontsize=7.5, color=TEXT)
+                    last_label = rp.time
         ax.set_yticks(range(len(rows)))
         ax.set_yticklabels(rows)
         ax.invert_yaxis()
