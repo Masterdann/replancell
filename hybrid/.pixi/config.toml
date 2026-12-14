@@ -1,0 +1,4 @@
+# Install the environment in pixi's cache instead of .pixi/envs: the ROS 2 setup
+# scripts break if the environment's path contains spaces, and the cache path
+# never does. Harmless elsewhere.
+detached-environments = true

@@ -1,0 +1,5 @@
+vendor/
+.pixi/envs
+temp/
+runs/
+__pycache__/

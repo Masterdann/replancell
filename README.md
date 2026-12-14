@@ -13,8 +13,10 @@ The repository has a common core (this page) and modules built on it:
   and replanning controller, executed by PlanSys2 through behaviour trees and C++
   action performers. Plans are replaced while they run, and repairs are announced
   to PlanSys2 as timed facts.
-* **Module B, PDDLStream (planned):** the oven becomes a continuous process. Its
-  temperature and duration are sampled by streams and certified by a thermal model.
+* **Module B, PDDLStream** ([hybrid/README.md](hybrid/README.md)): the oven becomes a
+  continuous process. Batching and order are discrete choices; set-points are sampled
+  by streams. When the oven drifts, the plan is repaired by reusing stream
+  certificates or the discrete skeleton.
 
 ![Gantt chart of one disturbed episode](results/gantt_demo.png)
 
@@ -215,6 +217,7 @@ scripts/                   demo, batch experiments, statistical analysis
 tests/                     unit and integration tests
 results/                   CSVs, summary.md, figures
 ros2/                      Module A: ROS 2 + PlanSys2 workspace (see ros2/README.md)
+hybrid/                    Module B: PDDLStream, hybrid replanning of the oven (see hybrid/README.md)
 ```
 
 ## Limitations and next steps
@@ -227,6 +230,6 @@ ros2/                      Module A: ROS 2 + PlanSys2 workspace (see ros2/README
   charged to simulated time, since the cell keeps running while the planner thinks.
 * **Module A** is done ([ros2/README.md](ros2/README.md)). It also measures what this
   model leaves out: dispatch delays, and plans that go stale while the planner thinks.
-* **Module B:** move to PDDLStream. A `sample-heat-profile` stream and a
-  `certify-heat` test on a first-order thermal model. On oven drift, invalidate
-  only the affected certificates, and compare lazy vs eager stream evaluation.
+* **Module B** is done ([hybrid/README.md](hybrid/README.md)). It covers the oven
+  station alone; joining it with the cell plan (the oven's treatment times feeding
+  the temporal planner) is the natural next step.

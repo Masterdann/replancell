@@ -1,0 +1,16 @@
+[workspace]
+name = "replancell-hybrid"
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "linux-64", "linux-aarch64"]
+
+[dependencies]
+python = "3.11.*"
+cmake = "*"
+make = "*"
+compilers = "*"
+numpy = "*"
+scipy = "*"
+matplotlib = "*"
+pytest = "*"
+
+# PYTHONPATH (the ReplanCell core and PDDLStream) is set by run.sh.
